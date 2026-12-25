@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Litmus, Drumlin and Soundings: three free plug-ins for Mac</title>
+<meta name="description" content="An acid synth, a drum synth and a dub chord player by Calin Gabriel. Free plug-ins for Mac, for Ableton Live and other apps that load VST® 3.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#eceaf3">
+<link rel="canonical" href="https://producer.calingabriel.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://producer.calingabriel.com/">
+<meta property="og:title" content="Three plug-ins, already unwrapped">
+<meta property="og:description" content="An acid synth, a drum synth and a dub chord player for Mac, free to download.">
+<meta property="og:image" content="https://producer.calingabriel.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three sheets of printed paper: orange and violet waves, purple hills, and yellow marks on dark green.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="clips.js">
+<link rel="modulepreload" href="papers/litmus.js">
+<link rel="modulepreload" href="papers/indicator.js">
+<link rel="modulepreload" href="papers/ladder.js">
+<link rel="modulepreload" href="papers/drumlin.js">
+<link rel="modulepreload" href="papers/soundings.js">
+<link rel="modulepreload" href="papers/chart.js">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="sheet litmus"><canvas data-paper="litmus" aria-hidden="true"></canvas><a class="play" href="audio/litmus-saw.mp3" data-clip="litmus-saw">Litmus</a></div>
+  <div class="sheet drumlin"><canvas data-paper="drumlin" aria-hidden="true"></canvas><a class="play" href="audio/drumlin-techno.mp3" data-clip="drumlin-techno">Drumlin</a></div>
+  <div class="sheet soundings"><canvas data-paper="soundings" aria-hidden="true"></canvas><a class="play" href="audio/soundings-techno.mp3" data-clip="soundings-techno">Soundings</a></div>
+  <div class="opening">
+    <h1>Three <span class="whole">plug-ins,</span> already unwrapped</h1>
+    <p class="lead">An acid synth, a drum synth and a dub chord player for Mac, free to download. Each one draws its own wrapping paper: press play and it follows the notes.</p>
+    <p class="from">From Calin Gabriel, Christmas 2026</p>
+  </div>
+</header>
+
+<main>
+<section class="plug-in litmus" id="litmus" aria-labelledby="litmus-name">
+  <canvas data-paper="litmus" aria-hidden="true"></canvas>
+  <div class="parcel"><div class="inside">
+    <div class="words">
+      <h2 id="litmus-name">Litmus</h2>
+      <p class="what">An acid synth that shows how open its filter is.</p>
+      <p>It plays one note at a time. Overlap two notes and the pitch slides; play one hard and it’s accented. The coloured edge in the window is the filter’s real curve, and it goes from violet to red as you open it up, like litmus paper in acid.</p>
+      <p>Saw or square wave, with cutoff, resonance, envelope, decay, accent and drive. Eight presets.</p>
+      <p class="get"><a class="download" href="downloads/Litmus-1.0.0.zip" download>Download Litmus</a> <span>11 MB zip, for macOS 13.3 or later</span></p>
+    </div>
+    <div class="window"><img src="img/litmus-small.webp" srcset="img/litmus-small.webp 860w, img/litmus.webp 1720w" sizes="(min-width: 1000px) 720px, 92vw" width="1720" height="1080" loading="lazy" decoding="async" alt="Litmus’s window: a filter curve drawn as the soaked edge of a sheet of paper, with a row of knobs below it."></div>
+    <div class="listen" role="group" aria-label="Hear Litmus">
+      <a class="play" href="audio/litmus-saw.mp3" data-clip="litmus-saw">Saw, filter opening</a>
+      <a class="play" href="audio/litmus-square.mp3" data-clip="litmus-square">Square, filter opening</a>
+      <a class="play" href="audio/litmus-drive.mp3" data-clip="litmus-drive">With drive</a>
+    </div>
+  </div></div>
+</section>
+
+<section class="plug-in drumlin" id="drumlin" aria-labelledby="drumlin-name">
+  <canvas data-paper="drumlin" aria-hidden="true"></canvas>
+  <div class="parcel"><div class="inside">
+    <div class="words">
+      <h2 id="drumlin-name">Drumlin</h2>
+      <p class="what">Nine dub techno drums that share one echo.</p>
+      <p>Every drum is synthesised, with its own knobs. All but the kick can go into the echo as much as you like, and the same notes two octaves up throw a single hit into it. The window draws each hit as a hill, with its echoes trailing off behind.</p>
+      <p>Twelve kits, and eight MIDI patterns to drag into your set.</p>
+      <p class="get"><a class="download" href="downloads/Drumlin-1.0.0.zip" download>Download Drumlin</a> <span>11 MB zip, for macOS 12.3 or later</span></p>
+    </div>
+    <div class="window"><img src="img/drumlin-small.webp" srcset="img/drumlin-small.webp 960w, img/drumlin.webp 1920w" sizes="(min-width: 1000px) 720px, 92vw" width="1920" height="1200" loading="lazy" decoding="async" alt="Drumlin’s window: purple ground with rows of lit hills, one row for each of nine drums, and their knobs below."></div>
+    <div class="listen" role="group" aria-label="Hear Drumlin">
+      <a class="play" href="audio/drumlin-techno.mp3" data-clip="drumlin-techno">Steady techno</a>
+      <a class="play" href="audio/drumlin-dub.mp3" data-clip="drumlin-dub">Sparse dub</a>
+      <a class="play" href="audio/drumlin-half.mp3" data-clip="drumlin-half">Half time</a>
+      <a class="play" href="audio/drumlin-together.mp3" data-clip="drumlin-together">With Soundings</a>
+    </div>
+  </div></div>
+</section>
+
+<section class="plug-in soundings" id="soundings" aria-labelledby="soundings-name">
+  <canvas data-paper="soundings" aria-hidden="true"></canvas>
+  <div class="parcel"><div class="inside">
+    <div class="words">
+      <h2 id="soundings-name">Soundings</h2>
+      <p class="what">Dub techno chords from a single key.</p>
+      <p>Choose a chord shape, then play it with one finger. The echo keeps time with your song. The window prints what you play the way an echo sounder would: chords at the surface, echoes sinking below them.</p>
+      <p>Eight chord shapes and three sound sources, with a phaser, reverb, drive and tape wear. Ten presets.</p>
+      <p class="get"><a class="download" href="downloads/Soundings-1.0.0.zip" download>Download Soundings</a> <span>11 MB zip, for macOS 12.3 or later</span></p>
+    </div>
+    <div class="window"><img src="img/soundings-small.webp" srcset="img/soundings-small.webp 960w, img/soundings.webp 1920w" sizes="(min-width: 1000px) 720px, 92vw" width="1920" height="1200" loading="lazy" decoding="async" alt="Soundings’s window: yellow and green marks on a dark green chart, with the times of the echoes down the side and knobs below."></div>
+    <div class="listen" role="group" aria-label="Hear Soundings">
+      <a class="play" href="audio/soundings-techno.mp3" data-clip="soundings-techno">Techno stab</a>
+      <a class="play" href="audio/soundings-phased.mp3" data-clip="soundings-phased">Bright and phased</a>
+      <a class="play" href="audio/soundings-deep.mp3" data-clip="soundings-deep">Deep and muffled</a>
+      <a class="play" href="audio/soundings-organ.mp3" data-clip="soundings-organ">Organ skank</a>
+    </div>
+  </div></div>
+</section>
+
+<section class="plain needs" aria-labelledby="needs-name">
+  <h2 id="needs-name">What you need</h2>
+  <div class="answers">
+    <h3>A Mac</h3>
+    <p>Apple silicon or Intel. Litmus needs macOS&nbsp;13.3 or later, Drumlin&nbsp;12.3 and Soundings&nbsp;12.3. There’s no Windows version.</p>
+    <h3>An app that loads VST<sup>®</sup>3 plug-ins</h3>
+    <div class="vst"><p>Such as Ableton Live. They aren’t Audio Units, so Logic Pro and GarageBand won’t find them.</p><img src="img/vst-compatible.svg" width="108" height="69" alt="VST Compatible"></div>
+    <h3>Still new</h3>
+    <p>These are first versions. So far they’ve only been checked on macOS 13.5, and their Intel version only through Apple’s Rosetta, not on an Intel Mac.</p>
+  </div>
+</section>
+
+<section class="plain" id="install" aria-labelledby="install-name">
+  <h2 id="install-name">Installing in Ableton Live</h2>
+  <ol class="steps">
+    <li><h3>Unzip the download</h3><div><p>Double-click the zip if your browser hasn’t opened it already. Inside is the plug-in, such as <b>Litmus.vst3</b>, with a read-me and the licences.</p></div></li>
+    <li><h3>Open the plug-ins folder</h3><div><p>In Finder, choose Go, then Go to Folder, and paste this in:</p><p class="path"><code>~/Library/Audio/Plug-Ins/VST3/</code></p></div></li>
+    <li><h3>Move the plug-in there</h3><div><p>Quit Live if it’s open, then drag the .vst3 file into the folder.</p></div></li>
+    <li><h3>Let macOS open it</h3><div><p>These plug-ins aren’t registered with Apple, so macOS blocks them. If you trust your copy, open Terminal and run the line for each one you’ve added, before you start Live. It turns off macOS’s check for that one file.</p>
+      <p class="path"><code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Litmus.vst3</code></p>
+      <p class="path"><code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Drumlin.vst3</code></p>
+      <p class="path"><code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Soundings.vst3</code></p>
+      <p>If macOS has already shown a warning about one, quit Live, delete it from the folder, drag it in again and then run its line.</p></div></li>
+    <li><h3>Rescan in Live</h3><div><p>Open Live’s Settings with <kbd>Cmd</kbd> and <kbd>,</kbd> then go to Plug-Ins. Turn on Use VST3 Plug-In System Folders and click Rescan.</p></div></li>
+    <li><h3>Play it</h3><div><p>Look under Plug-Ins in Live’s browser and drag it onto a MIDI track.</p></div></li>
+  </ol>
+</section>
+
+<section class="plain" aria-labelledby="terms-name">
+  <h2 id="terms-name">Licence and credits</h2>
+  <div class="answers">
+    <h3>Using them</h3>
+    <p>Free to use, in any music you make, including music you sell. Please send people here instead of passing the files on. They come as they are, without a guarantee.</p>
+    <h3>All three</h3>
+    <p>Built with <a href="https://juce.com">JUCE</a>. The notices for every library inside them come with each download. All sound is synthesised, with no samples or recordings. The clips on this page are the plug-ins alone, with only their overall volume changed.</p>
+    <h3>Litmus</h3>
+    <p>Its filter and envelope figures come from <a href="https://github.com/RobinSchmidt/Open303">Open303</a>, copyright 2009 Robin Schmidt, under the MIT licence. The lettering, there and on this page, is <a href="https://github.com/Familjen-Sthlm/Familjen-Grotesk">Familjen Grotesk</a>.</p>
+    <h3>Drumlin</h3>
+    <p>Uses published measurements and methods, but no code, by Kurt James Werner, Jonathan Abel, Julius Smith, Robin Whittle and Perry Cook. The lettering is <a href="https://github.com/google/fonts/tree/main/ofl/nationalpark">National Park</a>.</p>
+    <h3>Soundings</h3>
+    <p>The lettering is <a href="https://github.com/google/fonts/tree/main/ofl/b612">B612</a>. All three typefaces are under the SIL Open Font License.</p>
+    <h3>VST</h3>
+    <p>VST is a registered trademark of Steinberg Media Technologies GmbH.</p>
+    <details><summary>Check your download</summary>
+      <p>The SHA-256 of each zip. Run <code>shasum -a 256</code> on the file and compare.</p>
+      <dl><dt>Litmus 1.0.0</dt><dd><code>9acc630558f8e2cdd9acd5925095f73fe84a7a55a277aeb3e077962ffcaebd5b</code></dd><dt>Drumlin 1.0.0</dt><dd><code>b95e68d114d49c54d654b39136f8d7bb086bf281bb1c2aa4aa219ac14e84b9da</code></dd><dt>Soundings 1.0.0</dt><dd><code>b0232d3cd922461af888a326b42225edf89cc0129660efb8314f401926ded242</code></dd></dl>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Made by <a href="https://calingabriel.com">Calin Gabriel</a>. No sign-up, no tracking.</p>
+</footer>
+<p class="quiet" role="status" id="said"></p>
+</body>
+</html>
