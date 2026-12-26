@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Litmus, Drumlin and Soundings: three free plug-ins for Mac</title>
-<meta name="description" content="An acid synth, a drum synth and a dub chord player by Calin Gabriel. Free plug-ins for Mac, for Ableton Live and other apps that load VST® 3.">
+<title>Litmus, Drumlin, Soundings and Baize: four free plug-ins for Mac</title>
+<meta name="description" content="An acid synth, a drum synth, a dub chord player and a deep sub bass by Calin Gabriel. Free plug-ins for Mac, for Ableton Live and other apps that load VST® 3.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eceaf3">
 <link rel="canonical" href="https://producer.calingabriel.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://producer.calingabriel.com/">
-<meta property="og:title" content="Three plug-ins, already unwrapped">
-<meta property="og:description" content="An acid synth, a drum synth and a dub chord player for Mac, free to download.">
+<meta property="og:title" content="Four plug-ins, already unwrapped">
+<meta property="og:description" content="An acid synth, a drum synth, a dub chord player and a deep sub bass for Mac, free to download.">
 <meta property="og:image" content="https://producer.calingabriel.com/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Three sheets of printed paper: orange and violet waves, purple hills, and yellow marks on dark green.">
+<meta property="og:image:alt" content="Three hanging sheets of printed paper and one of blue cloth: orange and violet waves, purple hills, yellow marks on dark green, and deep folds.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,6 +27,7 @@
 <link rel="modulepreload" href="papers/drumlin.js">
 <link rel="modulepreload" href="papers/soundings.js">
 <link rel="modulepreload" href="papers/chart.js">
+<link rel="modulepreload" href="papers/baize.js">
 <script type="module" src="page.js"></script>
 </head>
 <body>
@@ -34,9 +35,10 @@
   <div class="sheet litmus"><canvas data-paper="litmus" aria-hidden="true"></canvas><a class="play" href="audio/litmus-saw.mp3" data-clip="litmus-saw">Litmus</a></div>
   <div class="sheet drumlin"><canvas data-paper="drumlin" aria-hidden="true"></canvas><a class="play" href="audio/drumlin-techno.mp3" data-clip="drumlin-techno">Drumlin</a></div>
   <div class="sheet soundings"><canvas data-paper="soundings" aria-hidden="true"></canvas><a class="play" href="audio/soundings-techno.mp3" data-clip="soundings-techno">Soundings</a></div>
+  <div class="sheet baize"><canvas data-paper="baize" aria-hidden="true"></canvas><a class="play" href="audio/baize-alone.mp3" data-clip="baize-alone">Baize</a></div>
   <div class="opening">
-    <h1>Three <span class="whole">plug-ins,</span> already unwrapped</h1>
-    <p class="lead">An acid synth, a drum synth and a dub chord player for Mac, free to download. Each one draws its own wrapping paper: press play and it follows the notes.</p>
+    <h1>Four <span class="whole">plug-ins,</span> already unwrapped</h1>
+    <p class="lead">An acid synth, a drum synth, a dub chord player and a deep sub bass for Mac, free to download. Each one draws its own wrapping: press play and it follows the notes.</p>
     <p class="from">From Calin Gabriel, Christmas 2026</p>
   </div>
 </header>
@@ -101,15 +103,37 @@
   </div></div>
 </section>
 
+<section class="plug-in baize" id="baize" aria-labelledby="baize-name">
+  <canvas data-paper="baize" aria-hidden="true"></canvas>
+  <div class="parcel"><div class="inside">
+    <div class="words">
+      <h2 id="baize-name">Baize</h2>
+      <p class="what">A deep, round sub bass that makes room for the kick.</p>
+      <p>It plays one low note at a time, and overlapping notes slide. It dips for the kick, on the beats you choose or whenever its sidechain hears one. The window hangs as a cloth: lower notes have broader folds, and each kick pulls them flat.</p>
+      <p>Its Warmth is fitted to every note, so on small speakers low notes stay about as loud as higher ones.</p>
+      <p>Ten presets named after cloths, and four MIDI bass lines to drag into your set.</p>
+      <p class="get"><a class="download" href="downloads/Baize-1.0.0.zip" download>Download Baize</a> <span>9 MB zip, for macOS 12.3 or later</span></p>
+    </div>
+    <div class="window"><img src="img/baize-small.webp" srcset="img/baize-small.webp 860w, img/baize.webp 1720w" sizes="(min-width: 1000px) 720px, 92vw" width="1720" height="1080" loading="lazy" decoding="async" alt="Baize’s window: blue cloth hanging in even folds over a dark blue floor, with two rows of knobs below."></div>
+    <div class="listen" role="group" aria-label="Hear Baize">
+      <a class="play" href="audio/baize-alone.mp3" data-clip="baize-alone">Bass alone</a>
+      <a class="play" href="audio/baize-techno.mp3" data-clip="baize-techno">In a techno track</a>
+      <a class="play" href="audio/baize-dub.mp3" data-clip="baize-dub">In a dub track</a>
+      <a class="play" href="audio/baize-small.mp3" data-clip="baize-small">Small speaker test</a>
+      <p>The tracks add Drumlin’s drums and Soundings’s chords. The small speaker test walks down to a low E twice: first with the same warmth on every note, then with Baize’s.</p>
+    </div>
+  </div></div>
+</section>
+
 <section class="plain needs" aria-labelledby="needs-name">
   <h2 id="needs-name">What you need</h2>
   <div class="answers">
     <h3>A Mac</h3>
-    <p>Apple silicon or Intel. Litmus needs macOS&nbsp;13.3 or later, Drumlin&nbsp;12.3 and Soundings&nbsp;12.3. There’s no Windows version.</p>
+    <p>Apple silicon or Intel. Litmus needs macOS&nbsp;13.3 or later, Drumlin&nbsp;12.3, Soundings&nbsp;12.3 and Baize&nbsp;12.3. There’s no Windows version.</p>
     <h3>An app that loads VST<sup>®</sup>3 plug-ins</h3>
     <div class="vst"><p>Such as Ableton Live. They aren’t Audio Units, so Logic Pro and GarageBand won’t find them.</p><img src="img/vst-compatible.svg" width="108" height="69" alt="VST Compatible"></div>
     <h3>Still new</h3>
-    <p>These are first versions. So far they’ve only been checked on macOS 13.5, and their Intel version only through Apple’s Rosetta, not on an Intel Mac.</p>
+    <p>These are first versions. So far they’ve only been checked on macOS 13.5, and their Intel version only through Apple’s Rosetta, not on an Intel Mac. Baize is the newest and hasn’t been tried in Live yet. Its sidechain has only been tested with an imitation of Live.</p>
   </div>
 </section>
 
@@ -123,6 +147,7 @@
       <p class="path"><code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Litmus.vst3</code></p>
       <p class="path"><code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Drumlin.vst3</code></p>
       <p class="path"><code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Soundings.vst3</code></p>
+      <p class="path"><code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Baize.vst3</code></p>
       <p>If macOS has already shown a warning about one, quit Live, delete it from the folder, drag it in again and then run its line.</p></div></li>
     <li><h3>Rescan in Live</h3><div><p>Open Live’s Settings with <kbd>Cmd</kbd> and <kbd>,</kbd> then go to Plug-Ins. Turn on Use VST3 Plug-In System Folders and click Rescan.</p></div></li>
     <li><h3>Play it</h3><div><p>Look under Plug-Ins in Live’s browser and drag it onto a MIDI track.</p></div></li>
@@ -134,19 +159,21 @@
   <div class="answers">
     <h3>Using them</h3>
     <p>Free to use, in any music you make, including music you sell. Please send people here instead of passing the files on. They come as they are, without a guarantee.</p>
-    <h3>All three</h3>
-    <p>Built with <a href="https://juce.com">JUCE</a>. The notices for every library inside them come with each download. All sound is synthesised, with no samples or recordings. The clips on this page are the plug-ins alone, with only their overall volume changed.</p>
+    <h3>All four</h3>
+    <p>Built with <a href="https://juce.com">JUCE</a>. The notices for every library inside them come with each download. All sound is synthesised, with no samples or recordings. The clips on this page are the plug-ins alone or together, with only the overall volume changed. The exception is Baize’s small speaker test: the speaker is a calculated one, and the first half uses ordinary saturation for comparison.</p>
     <h3>Litmus</h3>
     <p>Its filter and envelope figures come from <a href="https://github.com/RobinSchmidt/Open303">Open303</a>, copyright 2009 Robin Schmidt, under the MIT licence. The lettering, there and on this page, is <a href="https://github.com/Familjen-Sthlm/Familjen-Grotesk">Familjen Grotesk</a>.</p>
     <h3>Drumlin</h3>
     <p>Uses published measurements and methods, but no code, by Kurt James Werner, Jonathan Abel, Julius Smith, Robin Whittle and Perry Cook. The lettering is <a href="https://github.com/google/fonts/tree/main/ofl/nationalpark">National Park</a>.</p>
     <h3>Soundings</h3>
-    <p>The lettering is <a href="https://github.com/google/fonts/tree/main/ofl/b612">B612</a>. All three typefaces are under the SIL Open Font License.</p>
+    <p>The lettering is <a href="https://github.com/google/fonts/tree/main/ofl/b612">B612</a>.</p>
+    <h3>Baize</h3>
+    <p>Uses published hearing curves (ISO 226:2003) and Zwicker and Terhardt’s formula for how we hear pitch, but no code. The lettering is <a href="https://github.com/google/fonts/tree/main/ofl/gabarito">Gabarito</a>. All four typefaces are under the SIL Open Font License.</p>
     <h3>VST</h3>
     <p>VST is a registered trademark of Steinberg Media Technologies GmbH.</p>
     <details><summary>Check your download</summary>
       <p>The SHA-256 of each zip. Run <code>shasum -a 256</code> on the file and compare.</p>
-      <dl><dt>Litmus 1.0.0</dt><dd><code>9acc630558f8e2cdd9acd5925095f73fe84a7a55a277aeb3e077962ffcaebd5b</code></dd><dt>Drumlin 1.0.0</dt><dd><code>116d067fe0ac1afd19cc419a27666a0610a7667d4fca0bf3d9d2b7762eecda39</code></dd><dt>Soundings 1.0.0</dt><dd><code>b0232d3cd922461af888a326b42225edf89cc0129660efb8314f401926ded242</code></dd></dl>
+      <dl><dt>Litmus 1.0.0</dt><dd><code>9acc630558f8e2cdd9acd5925095f73fe84a7a55a277aeb3e077962ffcaebd5b</code></dd><dt>Drumlin 1.0.0</dt><dd><code>116d067fe0ac1afd19cc419a27666a0610a7667d4fca0bf3d9d2b7762eecda39</code></dd><dt>Soundings 1.0.0</dt><dd><code>b0232d3cd922461af888a326b42225edf89cc0129660efb8314f401926ded242</code></dd><dt>Baize 1.0.0</dt><dd><code>eb19510cf49d8cf8f63479255d46f15d8c97799af5c0382b18fd28fa8a4f858d</code></dd></dl>
     </details>
   </div>
 </section>

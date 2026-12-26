@@ -55,6 +55,19 @@ const WHITECAPS = { cutoff: 0.52, env: 0.36, attack: 0.14, decay: 0.32, wear: 0.
 const SILT = { cutoff: 0.24, env: 0.3, attack: 0.62, decay: 0.62, wear: 0.55, echo: 0.6, feedback: 0.68, tone: 0.24, reverb: 0.52, size: 0.76 };
 const HARBOUR_ORGAN = { cutoff: 0.46, env: 0.18, attack: 0.08, decay: 0.36, wear: 0.45, echo: 0.52, feedback: 0.6, tone: 0.34, reverb: 0.36, size: 0.52 };
 
+// Baize: a bass line as [beat, key, length], the sound it is played with, and the kicks it ducks for.
+const cloth = (bpm, loops, notes, sound, drums) => ({
+  bpm, beats: 8, until: 8 * loops, notes, ...sound,
+  ...(drums && { kicks: drums.hits[0], kickBeats: drums.beats }),
+});
+const OFFBEAT = [[0.5, 31, 0.36], [1.5, 31, 0.36], [2.5, 31, 0.36], [3.25, 31, 0.18], [3.5, 34, 0.36], [4.5, 31, 0.36], [5.5, 31, 0.36], [6.5, 29, 0.36], [7.25, 29, 0.32], [7.5, 34, 0.4]];
+const ONE_DROP = [[0, 29, 0.7], [1, 29, 0.3], [1.5, 32, 0.55], [2, 36, 0.8], [3, 34, 0.4], [3.5, 32, 0.4], [4.5, 27, 0.65], [5, 34, 0.45], [5.5, 31, 0.4], [6, 27, 1.05], [7, 34, 0.6], [7.5, 28, 0.4]];
+const BROADCLOTH = { warmth: 0.55, toneHz: 176, slide: 0.06, decay: 0.38, sustain: 0.7, release: 0.09, duckLength: 0.23 };
+const FUSTIAN = { warmth: 0.58, toneHz: 169, slide: 0.08, decay: 0.72, sustain: 0.55, release: 0.14, duckLength: 0.2 };
+// The walk down to the low E, twice, one note every three quarters of a second.
+const WALK = { bpm: 80, beats: 100, until: 18, warmth: 0.6, toneHz: 176, slide: 0.06, decay: 1, sustain: 1, release: 0.06,
+  notes: [0.5, 7].flatMap((from) => [40, 38, 36, 35, 33, 31, 29, 28].map((key, i) => [(from + 0.75 * i) * 80 / 60, key, 0.55 * 80 / 60])) };
+
 export const CLIPS = {
   'litmus-saw': { litmus: acid() },
   'litmus-square': { litmus: acid() },
@@ -73,4 +86,17 @@ export const CLIPS = {
   'soundings-phased': { soundings: stabs(128, 8, 16, 0.75, MINOR_9, [[0.75, 50, 100], [2.25, 50, 104], [3, 50, 86], [4.75, 50, 100], [6.25, 48, 104]], WHITECAPS) },
   'soundings-deep': { soundings: stabs(100, 16, 12, 1, MINOR_9, [[1, 41, 100], [5, 41, 96], [9, 44, 100], [13, 39, 96]], SILT) },
   'soundings-organ': { soundings: stabs(76, 8, 8, 0.75, MINOR_7, [[1, 52, 100], [1.5, 52, 72], [3, 52, 104], [5, 50, 100], [5.5, 50, 72], [7, 50, 104]], HARBOUR_ORGAN) },
+
+  'baize-alone': { baize: cloth(125, 4, OFFBEAT, BROADCLOTH) },
+  'baize-techno': {
+    baize: cloth(125, 4, OFFBEAT, BROADCLOTH, TECHNO),
+    drumlin: { ...TECHNO, loops: 2 },
+    soundings: stabs(125, 8, 8, 0.75, MINOR_9, [[0.5, 43, 100], [1.75, 43, 92], [3.5, 43, 104], [4.5, 43, 100], [5.75, 43, 88], [7.25, 41, 104]], SLACK_WATER),
+  },
+  'baize-dub': {
+    baize: cloth(78, 3, ONE_DROP, FUSTIAN, HALF),
+    drumlin: { ...HALF, loops: 1.5 },
+    soundings: stabs(78, 8, 6, 0.75, MINOR_7, [[1, 53, 100], [1.5, 53, 72], [3, 53, 104], [5, 51, 100], [5.5, 51, 72], [7, 51, 104]], HARBOUR_ORGAN),
+  },
+  'baize-small': { baize: WALK },
 };

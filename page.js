@@ -5,8 +5,9 @@ import { CLIPS } from './clips.js';
 import { LitmusPaper } from './papers/litmus.js';
 import { DrumlinPaper } from './papers/drumlin.js';
 import { SoundingsPaper } from './papers/soundings.js';
+import { BaizePaper } from './papers/baize.js';
 
-const KINDS = { litmus: LitmusPaper, drumlin: DrumlinPaper, soundings: SoundingsPaper };
+const KINDS = { litmus: LitmusPaper, drumlin: DrumlinPaper, soundings: SoundingsPaper, baize: BaizePaper };
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const said = document.getElementById('said');
 
@@ -53,7 +54,8 @@ function show() {
     button.style.setProperty('--through', mine && audio.duration ? (audio.currentTime / audio.duration).toFixed(4) : 0);
   }
 }
-for (const event of ['play', 'pause', 'seeked', 'error']) audio.addEventListener(event, () => { show(); wake(); });
+// "playing" comes once there is sound, which on a slow connection is well after "play".
+for (const event of ['play', 'playing', 'pause', 'seeked', 'error']) audio.addEventListener(event, () => { show(); wake(); });
 audio.addEventListener('timeupdate', show);
 audio.addEventListener('ended', () => { audio.currentTime = 0; show(); });
 
