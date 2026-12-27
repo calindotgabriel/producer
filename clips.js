@@ -1,6 +1,8 @@
 // What is played in each clip, taken from the code that rendered it. The papers follow these
 // notes and the audio's own position, so nothing has to listen to the sound.
 
+import { FLIGHTS } from './flights.js';
+
 const beatsOf = (bpm, beats) => (beats * 60) / bpm;
 
 // Litmus: one 16-step line, eight bars at 126 bpm, while the knobs move steadily.
@@ -68,6 +70,18 @@ const FUSTIAN = { warmth: 0.58, toneHz: 169, slide: 0.08, decay: 0.72, sustain: 
 const WALK = { bpm: 80, beats: 100, until: 18, warmth: 0.6, toneHz: 176, slide: 0.06, decay: 1, sustain: 1, release: 0.06,
   notes: [0.5, 7].flatMap((from) => [40, 38, 36, 35, 33, 31, 29, 28].map((key, i) => [(from + 0.75 * i) * 80 / 60, key, 0.55 * 80 / 60])) };
 
+// Roost: its sound was cut from longer renders, so its beats start part of the way in.
+const flight = (name, from, settings) => ({ flight: FLIGHTS[name], rows: 5, bpm: 125, from: (from * 125) / 60, hiss: 0, duck: 0, duckLength: 0.315, ...settings });
+const LAST_LIGHT = { focus: 0.5, motion: 0.55, distance: 0.42 }, REED_BED = { focus: 0.82, motion: 0.62, distance: 0.5, hiss: 0.029 };
+const EMPTY_PIER = { focus: 0.66, motion: 0.58, distance: 0.34, hiss: 0.51 };
+const NINETEEN = (19 * 125) / 60;       // the beat of the song at which the two clips with drums start
+const later = (drums) => ({ ...drums, loops: 6, hits: Object.fromEntries(Object.entries(drums.hits).map(([drum, beats]) => [drum, beats.map((b) => (b - NINETEEN + 48) % 16).sort((x, y) => x - y)])) });
+const laterChords = ({ chords, echo }) => ({ chords: chords.map((c) => ({ ...c, at: c.at - 19 })).filter((c) => c.at < 39.5), echo });
+const THE_OTHERS = () => ({
+  drumlin: later(TECHNO),
+  soundings: laterChords(stabs(125, 8, 32, 0.75, MINOR_9, [[0.5, 43, 100], [1.75, 43, 92], [3.5, 43, 104], [4.5, 43, 100], [5.75, 43, 88], [7.25, 41, 104]], SLACK_WATER)),
+});
+
 export const CLIPS = {
   'litmus-saw': { litmus: acid() },
   'litmus-square': { litmus: acid() },
@@ -99,4 +113,9 @@ export const CLIPS = {
     soundings: stabs(78, 8, 6, 0.75, MINOR_7, [[1, 53, 100], [1.5, 53, 72], [3, 53, 104], [5, 51, 100], [5.5, 51, 72], [7, 51, 104]], HARBOUR_ORGAN),
   },
   'baize-small': { baize: WALK },
+
+  'roost-alone': { roost: flight('alone', 40, LAST_LIGHT) },
+  'roost-held': { roost: flight('held', 38, REED_BED) },
+  'roost-techno': { roost: flight('techno', 19, { ...LAST_LIGHT, duck: 0.28 }), ...THE_OTHERS() },
+  'roost-hiss': { roost: flight('hiss', 19, { ...EMPTY_PIER, duck: 0.28, duckLength: 0.302 }), ...THE_OTHERS() },
 };

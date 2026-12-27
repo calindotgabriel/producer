@@ -2,12 +2,12 @@
 // note: the lower the note, the broader the folds. A loud note hangs deep, and the kick pulls it all flat.
 //
 // The springs, the shape of a fold and its light are copied from Baize (ui/cloth.js), with changes: the
-// cloth can have any size, it moves with a clip's notes, and the table shows below its hem.
+// cloth can have any size, it moves with a clip's notes, and what lies behind it shows below its hem.
 
 const TAU = 2 * Math.PI, PHASES = 512, WINDOW = 860;
 const REST = 0.34, IDLE = 0.72;         // how deep it hangs between notes, and while nothing plays
 const IDLE_HZ = 49;
-const SHADE = [14, 30, 92], CLOTH = [41, 84, 196], LIGHT = [128, 160, 246], EDGE = '#3f6bdc', TABLE = '#eceaf3';
+const SHADE = [14, 30, 92], CLOTH = [41, 84, 196], LIGHT = [128, 160, 246], EDGE = '#3f6bdc';
 
 /** A weight on a spring: follows where it is pulled, and swings past it. */
 class Spring {
@@ -93,6 +93,7 @@ export class BaizePaper {
     this.image = this.small.getContext('2d').createImageData(this.small.width, this.small.height);
     this.pixels = new Uint32Array(this.image.data.buffer);
     this.nap = this.ctx.createPattern(nap(), 'repeat');
+    this.below = getComputedStyle(this.canvas).getPropertyValue('--below').trim();
     // A fold is about 105 pixels wide at the low G, and narrower on a narrow sheet so that a few still fit.
     this.seconds = width / (IDLE_HZ * (width > 600 ? 105 : Math.max(40, Math.min(92, width / 3.2))));
     this.draw();
@@ -190,7 +191,7 @@ export class BaizePaper {
     const below = new Path2D(hem);
     below.lineTo(width + 2, height + 9);
     below.lineTo(-2, height + 9);
-    ctx.fillStyle = TABLE;
+    ctx.fillStyle = this.below;
     ctx.fill(below);
     ctx.strokeStyle = EDGE;
     ctx.lineWidth = 2;

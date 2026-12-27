@@ -6,8 +6,9 @@ import { LitmusPaper } from './papers/litmus.js';
 import { DrumlinPaper } from './papers/drumlin.js';
 import { SoundingsPaper } from './papers/soundings.js';
 import { BaizePaper } from './papers/baize.js';
+import { RoostPaper } from './papers/roost.js';
 
-const KINDS = { litmus: LitmusPaper, drumlin: DrumlinPaper, soundings: SoundingsPaper, baize: BaizePaper };
+const KINDS = { litmus: LitmusPaper, drumlin: DrumlinPaper, soundings: SoundingsPaper, baize: BaizePaper, roost: RoostPaper };
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const said = document.getElementById('said');
 
